@@ -2,6 +2,9 @@
 
 A calm, customizable personal productivity workspace crafted for quiet winter evenings. **For Focus Notes** combines an accurate Pomodoro timer, task planning, rich-text notebook, ambient soundscapes, persistent music player with local audio support, study analytics, a GitHub-style activity contribution graph, and deep visual personalization — all stored privately on your device with no account or backend required.
 
+<img width="1919" height="1079" alt="изображение" src="https://github.com/user-attachments/assets/5f586688-039b-4681-9604-232d4e1b8533" />
+
+ 
 ---
 
 ## Main Features
@@ -32,9 +35,34 @@ A calm, customizable personal productivity workspace crafted for quiet winter ev
 ## Screenshots
 
 ### Dashboard — Winter Pine Theme
-![For Focus Notes Dashboard](docs/screenshots/dashboard-winter-pine.png)
+
+<table>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/93efaab0-3752-446c-a524-f8c0b373641e" width="100%" alt="Скриншот 1" /></td>
+    <td><img src="https://github.com/user-attachments/assets/c6783c79-7e6c-42db-9d44-70d17825a4f6" width="100%" alt="Скриншот 2" /></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/user-attachments/assets/4d221b4b-e990-4ffb-aac6-1734cf19bcab" width="100%" alt="Скриншот 3" /></td>
+    <td><img src="https://github.com/user-attachments/assets/aca7b132-cbe6-4603-b55e-b989ba7695b5" width="100%" alt="Скриншот 4" /></td>
+  </tr>
+</table>
 
 > Tip: Customize your workspace further in **Settings → Appearance** to preview **Pure White**, **Silver**, **Midnight Blue**, **Burgundy**, custom wallpapers, and glass transparency.
+
+### GitHub Checklist & Profile Customization
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/b461069e-b907-442f-b7f2-03ab99134142" width="100%" alt="GitHub Checklist" />
+      <br /><sub><b>GitHub-style Checklist</b></sub>
+    </td>
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/1bcde3ce-2777-41d5-9e2b-48041e7108e3" width="100%" alt="Profile Customization" />
+      <br /><sub><b>Profile Customization</b></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
