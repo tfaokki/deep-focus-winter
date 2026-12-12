@@ -1,0 +1,205 @@
+.app-shell {
+  min-height: 100vh;
+  background-color: var(--bg-main);
+  position: relative;
+  transition: background-color var(--transition-base);
+}
+
+/* Soft warm winter lamp glow when no custom background is uploaded */
+.app-shell.has-winter-ambience:not(.has-custom-bg)::before {
+  content: '';
+  position: fixed;
+  top: -120px;
+  right: -80px;
+  width: 580px;
+  height: 460px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(194, 166, 115, 0.08) 0%,
+    rgba(194, 166, 115, 0.025) 45%,
+    transparent 72%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-main-wrap {
+  position: relative;
+  z-index: 2;
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-header {
+  display: none;
+}
+
+.app-content {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 32px 36px 96px;
+}
+
+/* Centered content mode with custom wallpaper: soft rounded readable container */
+.has-custom-bg.bg-mode-centered .app-content {
+  max-width: 1060px;
+  margin-top: 22px;
+  margin-bottom: 92px;
+  padding-bottom: 40px;
+  background-color: var(--bg-centered-shell);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(var(--ui-blur));
+  -webkit-backdrop-filter: blur(var(--ui-blur));
+}
+
+/* Ensure header readability over dark wallpaper on light themes */
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .dashboard__hero,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .settings-page__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .music-page__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .profile-page__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .activity-page__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .statistics__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .notebook-page__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .tasks-page__header,
+[data-theme-mode='light'] .has-custom-bg:not(.bg-mode-centered) .focused-timer-page__header {
+  background-color: rgba(var(--bg-card-rgb), var(--ui-surface-alpha));
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(var(--ui-blur));
+  -webkit-backdrop-filter: blur(var(--ui-blur));
+}
+
+/* Dedicated Focus Timer Page */
+.focused-timer-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.focused-timer-page__header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.focused-timer-page__title {
+  font-size: 30px;
+  color: var(--color-cream);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.focused-timer-page__subtitle {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.focused-timer-page__extras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+/* Dedicated Tasks Page */
+.tasks-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 840px;
+}
+
+.tasks-page__header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tasks-page__title {
+  font-size: 30px;
+  color: var(--color-cream);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.tasks-page__subtitle {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+@media (max-width: 960px) {
+  .app-main-wrap {
+    margin-left: 0;
+  }
+
+  .mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    padding: 0 16px;
+    background-color: rgba(var(--bg-sidebar-rgb), var(--ui-sidebar-alpha));
+    border-bottom: 1px solid var(--border-subtle);
+    backdrop-filter: blur(var(--ui-blur));
+    -webkit-backdrop-filter: blur(var(--ui-blur));
+  }
+
+  .mobile-header__brand-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-header__logo {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    object-fit: cover;
+    border: 1px solid var(--border-medium);
+  }
+
+  .mobile-header__brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-cream);
+  }
+
+  .mobile-header__timer {
+    font-size: 12px;
+    color: var(--accent-text);
+    padding: 4px 9px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+  }
+
+  .mobile-header__edition {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .app-content {
+    padding: 20px 16px 96px;
+  }
+
+  .has-custom-bg.bg-mode-centered .app-content {
+    margin: 12px 12px 92px;
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .focused-timer-page__extras {
+    grid-template-columns: 1fr;
+  }
+}

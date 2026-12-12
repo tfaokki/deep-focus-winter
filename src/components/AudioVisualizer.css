@@ -1,0 +1,29 @@
+.audio-visualizer {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.audio-visualizer--hero {
+  padding: 10px 12px 8px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.audio-visualizer--mini {
+  padding: 4px 8px 3px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.audio-visualizer--pill {
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.audio-visualizer__canvas {
+  width: 100%;
+  display: block;
+}

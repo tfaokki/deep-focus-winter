@@ -1,0 +1,32 @@
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-layer--workspace {
+  left: var(--sidebar-width);
+}
+
+.bg-layer__image {
+  position: absolute;
+  inset: -12px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transition: filter var(--transition-fast), background-position var(--transition-fast);
+  will-change: filter, transform;
+}
+
+.bg-layer__overlay {
+  position: absolute;
+  inset: 0;
+  transition: background-color var(--transition-fast);
+}
+
+@media (max-width: 960px) {
+  .bg-layer--workspace {
+    left: 0;
+  }
+}

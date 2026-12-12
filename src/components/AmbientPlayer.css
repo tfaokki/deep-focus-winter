@@ -1,0 +1,244 @@
+.ambient-player {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ambient-player__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ambient-player__title {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--color-cream);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.ambient-player__play-btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+.ambient-player__now {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+
+.ambient-player__now.is-playing {
+  border-color: var(--accent-border);
+}
+
+.ambient-player__now-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ambient-player__bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 14px;
+  width: 14px;
+  flex-shrink: 0;
+}
+
+.ambient-player__bars span {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 1px;
+  background-color: var(--text-muted);
+  transition: background-color var(--transition-fast), height var(--transition-fast);
+}
+
+@keyframes soundBar {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 13px;
+  }
+}
+
+.ambient-player__now.is-playing .ambient-player__bars span {
+  background-color: var(--color-gold);
+  animation: soundBar 1.15s ease-in-out infinite;
+}
+
+.ambient-player__now.is-playing .ambient-player__bars span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+.ambient-player__now.is-playing .ambient-player__bars span:nth-child(3) {
+  animation-delay: 0.45s;
+}
+
+.ambient-player__now-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ambient-player__now-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-cream);
+  line-height: 1.25;
+}
+
+.ambient-player__now-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ambient-player__state-pill {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ambient-player__now.is-playing .ambient-player__state-pill {
+  color: var(--color-gold);
+}
+
+.ambient-player__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.ambient-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: left;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.ambient-tile:hover {
+  background-color: var(--bg-card-elevated);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.ambient-tile.is-selected {
+  border-color: rgba(230, 220, 200, 0.28);
+  color: var(--color-cream);
+}
+
+.ambient-tile.is-playing {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--color-cream);
+}
+
+.ambient-tile__icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.ambient-tile.is-selected .ambient-tile__icon {
+  color: var(--color-beige);
+}
+
+.ambient-tile.is-playing .ambient-tile__icon {
+  color: var(--accent);
+}
+
+.ambient-tile__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ambient-player__volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ambient-player__mute-btn {
+  width: 28px;
+  height: 28px;
+  color: var(--text-secondary);
+}
+
+.ambient-player__slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.ambient-player__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-forest);
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.ambient-player__slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.ambient-player__slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-forest);
+  cursor: pointer;
+}
+
+.ambient-player__vol-value {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  width: 34px;
+  text-align: right;
+}
+
+.ambient-player__footnote {
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 10px;
+}

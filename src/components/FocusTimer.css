@@ -1,0 +1,219 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.focus-timer {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.focus-timer--focused {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 32px 30px;
+  gap: 24px;
+}
+
+.focus-timer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.focus-timer__modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.focus-timer__mode-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.focus-timer__mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.focus-timer__mode-btn.is-active {
+  background-color: var(--bg-card-elevated);
+  color: var(--color-cream);
+  border: 1px solid var(--accent-border);
+}
+
+.focus-timer__cycle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.focus-timer__cycle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1px solid var(--border-medium);
+  background-color: transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.focus-timer__cycle-dot.is-filled {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.focus-timer__dial-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.focus-timer__dial {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.focus-timer__svg {
+  display: block;
+}
+
+.focus-timer__progress-arc {
+  transition: stroke-dashoffset 280ms linear, stroke var(--transition-base);
+}
+
+.focus-timer__readout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px;
+}
+
+.focus-timer__session-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--color-gold);
+}
+
+.focus-timer__digits {
+  font-size: 46px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-cream);
+}
+
+.focus-timer--focused .focus-timer__digits {
+  font-size: 56px;
+}
+
+.focus-timer__state-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.focus-timer__task-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  height: 38px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.focus-timer__task-icon {
+  color: var(--color-gold);
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.focus-timer__task-select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+}
+
+.focus-timer__task-select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.focus-timer__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.focus-timer__main-btn {
+  min-width: 146px;
+  height: 40px;
+  padding: 0 20px;
+  font-size: 13.5px;
+}
+
+.focus-timer__side-btn {
+  height: 40px;
+  padding: 0 14px;
+}
+
+@media (max-width: 520px) {
+  .focus-timer {
+    padding: 18px 16px 20px;
+  }
+
+  .focus-timer__modes {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .focus-timer__mode-btn {
+    flex: 1;
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+
+  .focus-timer__controls {
+    width: 100%;
+  }
+
+  .focus-timer__main-btn {
+    flex: 1;
+    min-width: 0;
+  }
+}

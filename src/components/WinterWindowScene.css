@@ -1,0 +1,106 @@
+.winter-window {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background-color: rgba(var(--bg-card-rgb), var(--ui-surface-alpha));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-subtle);
+  backdrop-filter: blur(var(--ui-blur));
+  -webkit-backdrop-filter: blur(var(--ui-blur));
+  width: 248px;
+  flex-shrink: 0;
+}
+
+.winter-window__frame {
+  width: 100%;
+  line-height: 0;
+}
+
+.winter-window__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes windowSnowDrift {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translateY(10px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes steamRise {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 0.65;
+  }
+}
+
+@keyframes fairyTwinkle {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.winter-window.is-animated .winter-window__flakes {
+  animation: windowSnowDrift 7s ease-in-out infinite alternate;
+}
+
+.winter-window.is-animated .winter-window__steam {
+  animation: steamRise 4.5s ease-in-out infinite;
+}
+
+.winter-window.is-animated .winter-window__lights {
+  animation: fairyTwinkle 3.8s ease-in-out infinite;
+}
+
+.winter-window__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 3px;
+}
+
+.winter-window__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.winter-window__sparkle {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.winter-window__countdown {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .winter-window {
+    width: 100%;
+    max-width: 310px;
+  }
+}
