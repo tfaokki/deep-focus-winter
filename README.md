@@ -82,32 +82,21 @@ A calm, customizable personal productivity workspace crafted for quiet winter ev
 ## Installation
 
 ### Prerequisites
-- **Node.js** `18+` (includes `npm`)
+- [Node.js](https://nodejs.org/) (v18 or higher)
+- npm
 
 ### Setup
 
 ```bash
 # 1. Clone the repository
-git clone <your-repository-url>
-cd for-focus-notes
+git clone https://github.com/tfaokki/deep-focus-winter.git
+cd deep-focus-winter
 
 # 2. Install dependencies
 npm install
-```
 
----
-
-## Running Locally
-
-```bash
-# Start the local development server (default: http://127.0.0.1:5173)
+# 3. Start the development server
 npm run dev
-
-# Build an optimized production bundle into dist/
-npm run build
-
-# Preview the production build locally
-npm run preview
 ```
 
 ---
